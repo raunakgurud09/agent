@@ -1,12 +1,21 @@
 {
   "name": "core",
+  "type": "module",
   "scripts": {
-    "dev": "bun run --hot src/index.ts"
+    "dev": "bun run --hot src/index.ts",
+    "check": "tsc --noEmit",
+    "seed:users": "bun run src/scripts/seed-users.ts"
   },
   "dependencies": {
-    "hono": "^4.12.3"
+    "dotenv": "^17.3.1",
+    "drizzle-orm": "^0.44.5",
+    "hono": "^4.12.3",
+    "pg": "^8.19.0"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/node": "^22.13.10",
+    "@types/pg": "^8.11.10",
+    "drizzle-kit": "^0.31.4"
   }
 }

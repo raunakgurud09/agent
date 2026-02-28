@@ -1,9 +1,22 @@
-import { Hono } from "hono";
+import { env } from "./config/env";
+import { createApp } from "./app";
+import { pool } from "./db/client";
 
-const app = new Hono();
+try {
+  await pool.query("select 1");
+  console.log("Database connection successful");
 
-app.get("/", (c) => {
-  return c.text("Hello Hono");
-});
+  const app = createApp();
 
-export default app;
+  Bun.serve({
+    port: env.port,
+    fetch: app.fetch,
+  });
+
+  console.log(`API running at http://localhost:${env.port}`);
+} catch (error) {
+  console.error("Failed to start server");
+  console.error("Reason:", error);
+  await pool.end().catch(() => {});
+  process.exit(1);
+}

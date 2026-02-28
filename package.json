@@ -3,9 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "pnpm --filter usage-api dev",
-    "build": "pnpm --filter usage-api build",
+    "dev": "pnpm --filter core dev",
+    "build": "pnpm --filter core check",
     "docker:up": "docker compose up --build",
-    "docker:down": "docker compose down"
+    "docker:down": "docker compose down",
+    "cli": "pnpm --filter usage-cli cli",
+    "cli:check": "pnpm --filter usage-cli check"
   }
 }
