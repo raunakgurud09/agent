@@ -3,12 +3,21 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "usage-cli": "./bin/run.js"
+  },
+  "oclif": {
+    "bin": "usage-cli",
+    "commands": "./src/commands",
+    "topicSeparator": " "
+  },
   "scripts": {
-    "cli": "tsx src/index.ts",
-    "check": "tsc --noEmit"
+    "cli": "node --import tsx ./bin/dev.js",
+    "check": "tsc --noEmit",
+    "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "commander": "^12.1.0"
+    "@oclif/core": "^4.2.9"
   },
   "devDependencies": {
     "@types/node": "^22.13.10",

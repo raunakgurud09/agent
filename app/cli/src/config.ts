@@ -11,7 +11,7 @@ const dataDir = path.join(rootDir, ".data");
 export const paths = {
   dataDir,
   usersFile: path.join(dataDir, "users.json"),
-  sessionFile: path.join(dataDir, "session.json")
+  sessionFile: path.join(dataDir, "session.json"),
 };
 
 export function ensureDataDir(): void {

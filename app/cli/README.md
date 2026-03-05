@@ -1,16 +1,14 @@
-# usage-cli
+# usage-cli (oclif)
 
-TypeScript CLI client built with Commander.
+CLI client powered by `oclif`.
 
-## Run
-
-From repo root:
+Run from repo root:
 
 ```bash
 pnpm cli -- --help
 ```
 
-## Auth Commands (local helpers)
+## Auth
 
 ```bash
 pnpm cli -- auth register <username> <password>
@@ -19,7 +17,7 @@ pnpm cli -- auth whoami
 pnpm cli -- auth logout
 ```
 
-## User Commands (calls API)
+## Users
 
 ```bash
 pnpm cli -- users create --first-name John --last-name Doe --age 28 --email john@example.com
@@ -33,7 +31,7 @@ pnpm cli -- users delete 1
 
 Defaults to `http://localhost:3000`.
 
-Override:
+Override per command:
 
 ```bash
 API_BASE_URL=http://localhost:3000 pnpm cli -- users list
@@ -41,5 +39,5 @@ API_BASE_URL=http://localhost:3000 pnpm cli -- users list
 
 ## Notes
 
-- `auth` commands are local-only and store session data in `app/cli/.data/`.
-- `users` commands require login and call your running backend API.
+- `auth` commands are local helpers using `app/cli/.data/`.
+- `users` commands require login and call the running backend API.
