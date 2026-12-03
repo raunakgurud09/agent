@@ -8,15 +8,19 @@ pnpm --filter agent dev -- "open the docs website" --dry-run
 
 ## How a request flows
 
-```
-request
-  └─ embed ─▶ vector search over known intents ─▶ top 3 candidates
-                                                     │
-                     LangChain model picks one tool ◀┘
-                                 │
-                        safety policy check
-                                 │
-              open_url │ run_shell │ respond
+```mermaid
+flowchart TD
+    R([Request in plain English]) --> E[Embed the request]
+    E --> V[(Vector store of<br/>example utterances)]
+    V -->|top 3 intents by cosine similarity| O{OPENAI_API_KEY set?}
+    O -- yes --> L[LangChain model<br/>picks exactly one tool]
+    O -- no --> D[Deterministic classifier]
+    L & D --> P{Safety policy}
+    P -- blocked --> X([Refused, with a reason])
+    P -- allowed --> A[Action registry]
+    A --> U[open_url]
+    A --> SH[run_shell]
+    A --> T[respond]
 ```
 
 1. **Intent retrieval** (`packages/agent/src/intents`, `src/memory`): the request is embedded and compared by cosine similarity against example utterances for each known intent.
