@@ -34,8 +34,8 @@ request
 
 ```bash
 pnpm install
-pnpm docker:up                              # Postgres + Redis
-pnpm dev                                    # core API on :3000
+docker compose -f docker/docker-compose.yml up -d   # Postgres + Redis
+pnpm dev                                            # core API on :3000 (needs Bun)
 pnpm --filter agent dev -- "<request>" [--dry-run]
 ```
 
@@ -43,4 +43,4 @@ Set `OPENAI_API_KEY` to use the model-driven orchestrator. `OPENAI_INTENT_MODEL`
 
 ## Status
 
-A learning project, and still early. Next up: more action types, an eval set for intent accuracy, and a confirmation step for medium-risk commands.
+A learning project, and still early. Next up: more action types and an eval set for intent accuracy.
